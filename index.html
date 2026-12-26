@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayEase - Hotel Booking</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="#" class="brand" onclick="showHome()">StayEase</a>
+
+    <nav>
+        <a href="#" onclick="showHome()">Find Hotels</a>
+        <a href="#" onclick="showBookings()">My Bookings</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero" id="search">
+        <h1>Find a Stay Worth Remembering</h1>
+        <p>Search, explore and book your favourite hotels.</p>
+
+        <form id="search-form" class="search-panel">
+            <label>
+                Destination
+                <input type="text" id="destination"
+                       placeholder="Enter city" list="destinations"
+                       required>
+                <datalist id="destinations">
+                    <option value="Coimbatore">
+                    <option value="Chennai">
+                    <option value="Bangalore">
+                    <option value="Ooty">
+                    <option value="Kochi">
+                    <option value="Mumbai">
+                    <option value="Delhi">
+                    <option value="Hyderabad">
+                    <option value="Goa">
+                    <option value="Mysore">
+                    <option value="Jaipur">
+                    <option value="Pune">
+                </datalist>
+            </label>
+
+            <label>
+                Check-in
+                <input type="date" id="checkin" required>
+            </label>
+
+            <label>
+                Check-out
+                <input type="date" id="checkout" required>
+            </label>
+
+            <label>
+                Adults
+                <input type="number" id="adults"
+                       min="1" max="10" value="2" required>
+            </label>
+
+            <label>
+                Rooms
+                <input type="number" id="rooms"
+                       min="1" max="5" value="1" required>
+            </label>
+
+            <button type="submit" class="primary-btn">
+                Search Hotels
+            </button>
+        </form>
+    </section>
+
+    <section id="home-view">
+        <h2>Available Hotels</h2>
+        <p id="result-message">Search to see hotels.</p>
+
+        <div class="main-layout">
+
+            <aside class="filters">
+                <div class="filter-heading">
+                    <h3>Filters</h3>
+                    <button type="button" id="clear-filters">
+                        Clear All
+                    </button>
+                </div>
+
+                <label class="price-label">
+                    Maximum Price: ₹<span id="price-value">10000</span>
+                    <input type="range" id="max-price"
+                           min="1000" max="10000"
+                           value="10000" step="500">
+                </label>
+
+                <h4>Star Rating</h4>
+                <label><input type="checkbox" class="star-filter" value="3"> 3 Stars</label>
+                <label><input type="checkbox" class="star-filter" value="4"> 4 Stars</label>
+                <label><input type="checkbox" class="star-filter" value="5"> 5 Stars</label>
+
+                <h4>Guest Score</h4>
+                <label><input type="radio" name="score" value="0" checked> All</label>
+                <label><input type="radio" name="score" value="8"> 8+</label>
+                <label><input type="radio" name="score" value="9"> 9+</label>
+
+                <h4>Amenities</h4>
+                <label><input type="checkbox" class="amenity-filter" value="Wi-Fi"> Wi-Fi</label>
+                <label><input type="checkbox" class="amenity-filter" value="Pool"> Pool</label>
+                <label><input type="checkbox" class="amenity-filter" value="AC"> AC</label>
+                <label><input type="checkbox" class="amenity-filter" value="Breakfast"> Breakfast</label>
+                <label><input type="checkbox" class="amenity-filter" value="Free Cancellation"> Free Cancellation</label>
+                <label><input type="checkbox" class="amenity-filter" value="Parking"> Parking</label>
+            </aside>
+
+            <section class="results">
+                <div class="sort-bar">
+                    <span id="hotel-count">0 hotels</span>
+
+                    <select id="sort-by">
+                        <option value="recommended">Recommended</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+
+                <div id="hotel-list" class="hotel-grid"></div>
+            </section>
+
+        </div>
+    </section>
+
+    <section id="bookings-view" class="hidden">
+        <h2>My Bookings</h2>
+        <p>View and manage your hotel reservations.</p>
+        <div id="booking-list"></div>
+    </section>
+</main>
+
+<!-- Hotel details and booking window -->
+<div id="hotel-modal" class="modal hidden">
+    <div class="modal-content">
+        <button class="close-btn" id="close-modal">×</button>
+        <div id="hotel-details"></div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 StayEase. Your comfort, our priority.</p>
+</footer>
+
+<script src="./script.js"></script>
+</body>
+</html>
